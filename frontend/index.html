@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintSmart - Developer Testing Interface</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖨️ PrintSmart - Developer Testing</h1>
+            <div id="auth-status">Not logged in</div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('auth')">Auth</button>
+            <button class="tab-btn" onclick="showTab('files')">Files</button>
+            <button class="tab-btn" onclick="showTab('jobs')">Jobs</button>
+        </div>
+
+        <!-- Auth Tab -->
+        <div id="auth-tab" class="tab-content active">
+            <div class="section">
+                <h2>Register</h2>
+                <input type="text" id="reg-name" placeholder="Name" value="Test User">
+                <input type="email" id="reg-email" placeholder="Email" value="test@example.com">
+                <input type="password" id="reg-password" placeholder="Password" value="password123">
+                <button onclick="register()">Register</button>
+                <div id="reg-result" class="result"></div>
+            </div>
+
+            <div class="section">
+                <h2>Login</h2>
+                <input type="email" id="login-email" placeholder="Email" value="test@example.com">
+                <input type="password" id="login-password" placeholder="Password" value="password123">
+                <button onclick="login()">Login</button>
+                <div id="login-result" class="result"></div>
+            </div>
+
+            <div class="section">
+                <h2>Token Info</h2>
+                <button onclick="checkToken()">Check Token Status</button>
+                <button onclick="logout()">Logout</button>
+                <div id="token-result" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Files Tab -->
+        <div id="files-tab" class="tab-content">
+            <div class="section">
+                <h2>Upload File</h2>
+                <input type="file" id="file-input">
+                <button onclick="uploadFile()">Upload</button>
+                <div id="upload-result" class="result"></div>
+            </div>
+
+            <div class="section">
+                <h2>My Files</h2>
+                <button onclick="listFiles()">Refresh Files</button>
+                <div id="files-list" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Jobs Tab -->
+        <div id="jobs-tab" class="tab-content">
+            <div class="section">
+                <h2>Create Print Job</h2>
+                <select id="job-file-select">
+                    <option value="">Select a file...</option>
+                </select>
+                <input type="text" id="job-name" placeholder="Job Name" value="Test Print Job">
+                <input type="number" id="job-pages" placeholder="Pages (optional)">
+                <input type="number" id="job-copies" placeholder="Copies" value="1">
+                <select id="job-priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                    <option value="urgent">Urgent</option>
+                </select>
+                <button onclick="createJob()">Create Job</button>
+                <div id="job-result" class="result"></div>
+            </div>
+
+            <div class="section">
+                <h2>My Print Jobs</h2>
+                <button onclick="listJobs()">Refresh Jobs</button>
+                <div id="jobs-list" class="result"></div>
+            </div>
+
+            <div class="section">
+                <h2>Queue Status</h2>
+                <button onclick="getQueueStatus()">Check Queue</button>
+                <div id="queue-result" class="result"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
